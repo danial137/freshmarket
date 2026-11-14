@@ -26,7 +26,7 @@ export const addProduct = async (req, res) => {
     }
 }
 
-export const getProduct = async (req, res) => {
+export const getProducts = async (req, res) => {
     try {
 
         const { category } = req.query
@@ -35,6 +35,28 @@ export const getProduct = async (req, res) => {
         res.status(200).json({ success: true, count: product.length, product })
 
     } catch (error) {
+        res.status(500).json({ success: false, message: error.message })
+    }
+}
+
+export const getProduct = async (req, res) => {
+
+    try {
+        const product = await Product.findeById(req.params.id)
+        if (!product)
+            return res.status(404).json({ success: false, message: "product not found" })
+        res.status(200).json({ success: true, product })
+
+    } catch (error) {
+
+        res.status(500).json({success:false,message:error.message})
 
     }
+
+
+
+}
+
+export const updateProduct = () => {
+    
 }
