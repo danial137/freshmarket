@@ -49,7 +49,7 @@ export const getProduct = async (req, res) => {
 
     } catch (error) {
 
-        res.status(500).json({success:false,message:error.message})
+        res.status(500).json({ success: false, message: error.message })
 
     }
 
@@ -57,6 +57,19 @@ export const getProduct = async (req, res) => {
 
 }
 
-export const updateProduct = () => {
-    
+export const updateProduct = async (req, res) => {
+
+    try {
+
+        const product = await Product.findById(req.params.id);
+
+        if (!product) {
+            return res.status(404).json({ success: false, massege: "product not found" })
+
+            const { image, name, company, sellingPrice, oldPrice, size, category } = req.body
+        }
+
+    } catch (error) {
+
+    }
 }
