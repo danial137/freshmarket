@@ -71,10 +71,13 @@ export const updateProduct = async (req, res) => {
         let oldImagePublicId = null
 
         if (image?.url && image.public_id && image.public_id !== product.image.public_id) {
-            oldImagePublicId = product.image.public_id
+            oldImagePublicId = product.image.public_id;
+            product.image = { url: image.url, public_id: image.public_id }
         }
 
-
+        if (name) product.name = name
+        if (company) product.company = company
+        if (sellingPrice !== undefined) product.sellingPrice = sellingPrice
     } catch (error) {
 
     }
