@@ -63,11 +63,17 @@ export const updateProduct = async (req, res) => {
 
         const product = await Product.findById(req.params.id);
 
-        if (!product) {
+        if (!product)
             return res.status(404).json({ success: false, massege: "product not found" })
 
-            const { image, name, company, sellingPrice, oldPrice, size, category } = req.body
+        const { image, name, company, sellingPrice, oldPrice, size, category } = req.body;
+
+        let oldImagePublicId = null
+
+        if (image?.url && image.public_id && image.public_id !== product.image.public_id) {
+            oldImagePublicId = product.image.public_id
         }
+
 
     } catch (error) {
 
